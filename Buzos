@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buzo de Egresados IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#ff00cc,#3333ff,#00ffff,#ff6600);
+background-size:400% 400%;
+animation:fondo 12s infinite alternate;
+color:white;
+text-align:center;
+}
+
+@keyframes fondo{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+.container{
+padding:30px;
+}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+max-width:600px;
+margin:auto;
+}
+
+h1{
+text-shadow:0 0 10px cyan;
+}
+
+.hoodie{
+width:220px;
+height:250px;
+background:white;
+margin:auto;
+border-radius:40px;
+position:relative;
+box-shadow:0 0 25px rgba(255,255,255,0.5);
+}
+
+.hoodie:before{
+content:"";
+position:absolute;
+top:-40px;
+left:30px;
+width:160px;
+height:100px;
+background:white;
+border-radius:80px 80px 20px 20px;
+}
+
+.question{
+position:absolute;
+top:80px;
+left:0;
+right:0;
+font-size:80px;
+color:black;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+.palette{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+
+.color{
+width:40px;
+height:40px;
+border-radius:10px;
+cursor:pointer;
+border:2px solid white;
+transition:transform 0.2s;
+}
+
+.color:hover{
+transform:scale(1.2);
+}
+
+.selected{
+outline:4px solid lime;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:10px;
+margin-top:20px;
+width:80%;
+font-size:16px;
+}
+
+button{
+margin-top:20px;
+padding:14px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#25D366;
+color:white;
+cursor:pointer;
+box-shadow:0 0 10px #25D366;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="glass">
+
+<h1>Descubrí Nuestro Buzo de Egresados 🤖</h1>
+
+<div class="hoodie">
+<div class="question">?</div>
+</div>
+
+<p>¿De qué color creés que será?</p>
+
+<div class="palette" id="palette">
+<div class="color" style="background:#ff0000"></div>
+<div class="color" style="background:#0000ff"></div>
+<div class="color" style="background:#00ff00"></div>
+<div class="color" style="background:#000000"></div>
+<div class="color" style="background:#ff00ff"></div>
+<div class="color" style="background:#00ffff"></div>
+<div class="color" style="background:#ffaa00"></div>
+</div>
+
+<input id="nombre" placeholder="Escribí tu nombre">
+
+<br>
+
+<button onclick="enviarWhatsapp()">Enviar mi voto</button>
+
+</div>
+</div>
+
+<script>
+
+let colorElegido="";
+
+document.querySelectorAll(".color").forEach(c=>{
+c.addEventListener("click",()=>{
+document.querySelectorAll(".color").forEach(x=>x.classList.remove("selected"));
+c.classList.add("selected");
+colorElegido=c.style.background;
+});
+});
+
+function enviarWhatsapp(){
+
+let nombre=document.getElementById("nombre").value;
+
+if(nombre===""){
+alert("Por favor ingresá tu nombre");
+return;
+}
+
+let mensaje=`Hola! Soy ${nombre} y creo que el buzo de egresados será de color ${colorElegido}`;
+
+let url=`https://wa.me/543834964420?text=${encodeURIComponent(mensaje)}`;
+
+window.open(url,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
